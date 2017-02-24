@@ -35,7 +35,8 @@ Now,  we define parameters for methods.
 ```csharp
 // Distance between points need for Fireworks method.
 // It is squared Euclidean distance.
-Func<PointND, PointND, double> distance = (a, b) => (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]);
+Func<PointND, PointND, double> distance = (a, b) => (a[0] - b[0]) * (a[0] - b[0]) + 
+      (a[1] - b[1]) * (a[1] - b[1]);
 
 object[] parameters =  {
       new BBBCParams(20, 100, 0.4, 0.5),
@@ -43,7 +44,7 @@ object[] parameters =  {
       new GEMParams(1, 20, 50, 2 * Math.Sqrt(2), 100)
 };
 ```
-**Remarks.** Recommendation by choosing parameters is no.You can test methods with different combinations parameters and choose optimum.
+**Remarks.** Recommendation by choosing parameters is no. You can test methods with different combinations parameters and choose optimum.
 
 At finally, we search solution optimization problem.
 ```csharp
@@ -67,4 +68,8 @@ for (int i = 0; i < opts.Length; i++)
    Console.WriteLine();
 }
 ```
+**Remarks.**  The convergence is not proven. Consequently, you can get more best  or worst solution. For more confidence you need run several times method and choose best solution.
+
+## Full code
+[Here full code of example.](https://github.com/KernelA/EOptimization-library/blob/master/Docs/Code/Example_wiki.cs)
 
