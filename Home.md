@@ -23,11 +23,9 @@ Each pair `(constr1[i], constr2[i])` determine bounds for coordinate.
 
 At second, we define instances of methods.
 ```csharp
-IOptimizer[] opts = {
-          new BBBCOptimizer(),
-          new FireworksOptimizer(),
-          new GEMOptimizer()
-};
+IOptimizer<BBBCParams> bbbc = new BBBCOptimizer();
+IOptimizer<FWParams> fw = new FWOptimizer();
+IOptimizer<GEMParams> gem = new GEMOptimizer();
 ```
 **Remarks.** Methods use random number generator and if you have own implementation, then can use overloaded constructors. Main requirement is implement corresponding interface.
 
@@ -38,35 +36,54 @@ Now,  we define parameters for methods.
 Func<PointND, PointND, double> distance = (a, b) => (a[0] - b[0]) * (a[0] - b[0]) + 
       (a[1] - b[1]) * (a[1] - b[1]);
 
-object[] parameters =  {
-      new BBBCParams(20, 100, 0.4, 0.5),
-      new FireWorksParams(20, 50, distance, 20),
-      new GEMParams(1, 20, 50, 2 * Math.Sqrt(2), 100)
-};
+BBBCParams param1 = new BBBCParams(20, 100, 0.4, 0.5);
+FWParams param2 = new FWParams(20, 100, distance, 20);
+GEMParams param3 = new GEMParams(1, 100, 50, 2 * Math.Sqrt(2), 100);
 ```
-**Remarks.** Recommendation by choosing parameters is no. You can test methods with different combinations parameters and choose optimum.
+**Remarks.** For choosing parameters, you can test methods with different combinations of parameters and choose optimum.
 
 At finally, we search solution optimization problem.
 ```csharp
-string[] names =
- {
-    "BBBC",
-    "Fireworks",
-    "GEM"
-};
+            Console.WriteLine("Exact solution: f(x) = 0, x = (0,0).");
+            Console.WriteLine();
 
-// The definition for general parameters: target function, constraints.
-GeneralParams param = new GeneralParams(func, constr1, constr2);
+            Test(bbbc, param1, param, "BBBC");
+            Test(fw, param2, param, "Fireworks");
+            Test(gem, param3, param, "GEM");
 
-for (int i = 0; i < opts.Length; i++)
-{
-   opts[i].InitializeParameters(parameters[i]);
-   opts[i].Optimize(param);
+            Console.WriteLine("Complete");
+            Console.ReadKey();
 
-   Console.WriteLine($"Method: {names[i]}.");
-   Console.WriteLine(opts[i].Solution);
-   Console.WriteLine();
-}
+
+        static void Test<T>(IOptimizer<T> Opt, T Parameters, GeneralParams GenParam, string Method)
+        {
+            Opt.InitializeParameters(Parameters);
+
+            PointND bestSolution = null;
+
+            double min = 0;
+
+            for (int i = 0; i < 10; i++)
+            {
+                Opt.Optimize(GenParam);
+
+                if (bestSolution == null)
+                {
+                    bestSolution = Opt.Solution;
+                    min = bestSolution[2];
+                }
+                    
+                else if(Opt.Solution[2] < min)
+                {
+                    bestSolution = Opt.Solution;
+                    min = bestSolution[2];
+                }
+            }
+            
+            Console.WriteLine($"Method: {Method}.");
+            Console.WriteLine($"Solution: f(x) = {bestSolution[2]}, x = ({bestSolution[0]}, {bestSolution[1]}).");
+            Console.WriteLine();
+        }
 ```
 **Remarks.**  The convergence is not proven. Consequently, you can get more best  or worst solution. For more confidence you need run several times method and choose best solution.
 
