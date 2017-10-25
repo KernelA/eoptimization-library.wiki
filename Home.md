@@ -1,5 +1,5 @@
 # Wiki
-## How use?
+## How to use?
 
 Consider a simple example. We have a target function - [Rastrigin function](http://www.sfu.ca/~ssurjano/rastr.html):
 
