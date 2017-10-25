@@ -5,11 +5,11 @@ Consider a simple example. We have a target function - [Rastrigin function](http
 
 [[https://github.com/KernelA/EOptimization-library/blob/master/Docs/Images/rastr_func.png|alt=Rastrigin function.]]
 
-We want to find minimum of function with constraints:
+We want to find a minimum of the function with constraints:
 
 [[https://github.com/KernelA/EOptimization-library/blob/master/Docs/Images/rastr_fun%D1%81_min.png|alt=Optimization problem.]]
 
-We know that function has global minimum equal 0 in point (0,0). We trying to find approximate solution.
+We know that function has global minimum equal 0 in point (0,0). We trying to find an approximate solution.
 
 At first, we define target function and constraints.
 ```csharp
@@ -31,7 +31,7 @@ IOptimizer<GEMParams> gem = new GEMOptimizer();
 
 Now,  we define parameters for methods.
 ```csharp
-// Distance between points need for Fireworks method.
+// Distance between points needs for Fireworks method.
 // It is squared Euclidean distance.
 Func<PointND, PointND, double> distance = (a, b) => (a[0] - b[0]) * (a[0] - b[0]) + 
       (a[1] - b[1]) * (a[1] - b[1]);
@@ -65,7 +65,7 @@ At finally, we search solution optimization problem.
 
             for (int i = 0; i < 10; i++)
             {
-                Opt.Optimize(GenParam);
+                Opt.Minimize(GenParam);
 
                 if (bestSolution == null)
                 {
